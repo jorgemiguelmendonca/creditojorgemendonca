@@ -6,7 +6,34 @@ const TEMPO_MINIMO_FORMULARIO = 2500;
 
 const EMAIL_DESTINO = "intermediario@jorgemendonca.com";
 const EMAIL_FROM = "Jorge Miguel Mendonça <intermediario@jorgemendonca.com>";
-
+const ASSINATURA_EMAIL = `
+  <table
+    role="presentation"
+    cellpadding="0"
+    cellspacing="0"
+    style="margin-top:28px;border-top:1px solid #D8E2E7;font-family:Arial,sans-serif;"
+  >
+    <tr>
+      <td style="padding:16px 14px 0 0;vertical-align:middle;">
+        <img
+          src="https://jorgemendonca.com/maino-giuseppe.webp"
+          alt="Foto de Giuseppe Maino"
+          width="72"
+          style="display:block;width:72px;height:auto;border-radius:6px;"
+        />
+      </td>
+      <td style="padding-top:16px;vertical-align:middle;line-height:1.5;">
+        <strong style="font-size:16px;color:#102A43;">
+          Giuseppe Maino
+        </strong>
+        <br />
+        <span style="font-size:13px;color:#435466;">
+          Presidente do Conselho de Administração da Iccrea Banca
+        </span>
+      </td>
+    </tr>
+  </table>
+`;
 function escaparHtml(value: unknown): string {
   return String(value ?? "-")
     .replace(/&/g, "&amp;")
@@ -898,6 +925,9 @@ export async function POST(req: Request) {
             decisão favorável. O pedido está sujeito à análise
             aplicável.
           </div>
+
+          ${ASSINATURA_EMAIL}
+
 
         </div>
       `;
